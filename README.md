@@ -7,6 +7,10 @@
 
 Opens the clams, boxes and bags of loot in your bags.
 
+> [!NOTE]
+> **Inspiration:** my own OnlyClams, which opened four kinds of clams. I wanted everything that can be opened
+> to open, without a list to keep up.
+
 - **What it opens:** every item whose tooltip says "Right Click to Open", one a second. There is no list to keep up to
   date. A box that is locked, or needs a key, waits until somebody
   opened the lock.
