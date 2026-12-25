@@ -47,7 +47,7 @@ local function Flush()
     end
     local shots = Dev().shots
     for _, kind in ipairs(pending) do
-        shots[kind] = true
+        shots[kind] = date("%Y-%m-%d %H:%M:%S")
         print("|cff888888[" .. Addon.NAME .. " dev] " .. kind .. "|r")
         Addon.Log("dev", kind)
     end
@@ -59,6 +59,31 @@ end
 hooksecurefunc(Addon, "OpenOptions", function()
     if not LibStub("AceConfigDialog-3.0").OpenFrames[Addon.NAME] then return end
     Notice("options window")
+    Flush()
+end)
+
+local listener = {}
+LibStub("AceEvent-3.0"):Embed(listener)
+
+local opened = false -- something was opened since the last loot window
+
+---@param category string
+hooksecurefunc(Addon, "Log", function(category)
+    if category ~= "open" then return end
+    opened = true
+    Notice("opening")
+    Flush()
+end)
+
+listener:RegisterEvent("LOOT_OPENED", function()
+    if not opened then return end
+    opened = false
+    Notice("the loot of what was opened")
+    Flush()
+end)
+
+hooksecurefunc(Addon, "LeaveAlone", function()
+    Notice("left alone")
     Flush()
 end)
 
