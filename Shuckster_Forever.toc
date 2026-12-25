@@ -8,6 +8,7 @@
 ## IconTexture: Interface\Icons\INV_Misc_Shell_01
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Shuckster
+## X-Recommended-Addons: Chugalug, SlotSeeker
 
 embeds.xml
 Locales\enUS.lua
