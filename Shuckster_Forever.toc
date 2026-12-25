@@ -6,6 +6,7 @@
 ## SavedVariables: ShucksterDB
 ## OptionalDeps: Ace3, LibStub, WoWUnit, _DebugLog
 ## IconTexture: Interface\Icons\INV_Misc_Shell_01
+## Category: Bags & Inventory
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Shuckster
 ## X-Recommended-Addons: Chugalug, SlotSeeker
