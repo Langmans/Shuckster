@@ -10,6 +10,7 @@ local L = Addon.L
 local WAIT = 0.3 -- seconds after the bags changed, for a round of changes to end
 local GAP = 1 -- seconds at least between two items
 local RECHECK = 2 -- seconds until a look whether what stood in the way is over
+local ANY_ITEM = 0 -- the item family (warcraft.wiki.gg/wiki/ItemFamily) of a bag that takes everything
 local TRIES = 3 -- times an item may stay as it was before it is given up
 
 -- The items, by ID, whose tooltip says nothing of opening. Any other is read each time: of two lockboxes one may
@@ -47,7 +48,7 @@ local function HasRoom()
     local count = 0
     for bag = 0, NUM_BAG_SLOTS do
         local free, family = C_Container.GetContainerNumFreeSlots(bag)
-        if family == 0 then count = count + free end
+        if family == ANY_ITEM then count = count + free end
     end
     return count >= Addon.db.profile.keepFree
 end
