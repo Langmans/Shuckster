@@ -28,6 +28,10 @@ With the game's auto loot off, the loot window opens as for any other click, and
 | `/shk leave <link or ID>` | leaves an item alone, or no more |
 | `/shk options` | the options |
 
+## Options
+
+![The options of Shuckster: Open what is in the bags; Say in the chat what is opened; Free slots needed; Leave alone](docs/options.svg)
+
 ## Development
 
 - `.lua\bin\lua.exe tests\check.lua`: StyLua, WoW Lua LS (type coverage must be 100%), then the

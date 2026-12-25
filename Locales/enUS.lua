@@ -4,7 +4,6 @@ local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 
 L.GENERAL = "General"
-L.GENERAL_DESC = "Opens the clams, boxes and bags of loot in your bags."
 L.OPENING_ON = "Open what is in the bags"
 L.OPENING_ON_DESC =
     "One item a second. Not in combat, in stealth, while you cast, or at a merchant, the bank, the mailbox or a trade."

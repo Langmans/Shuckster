@@ -75,7 +75,7 @@ end
 ---@return table<string, table>
 local function OpenerOptions()
     return {
-        desc = { type = "description", name = L.GENERAL_DESC, order = 1 },
+        desc = { type = "description", name = C_AddOns.GetAddOnMetadata(Addon.NAME, "Notes"), order = 1 },
         opening = {
             type = "toggle",
             name = L.OPENING_ON,
