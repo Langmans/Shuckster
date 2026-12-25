@@ -213,7 +213,8 @@ function NewClient(opts)
         GetBagItem = function(bag, slot)
             client.scans = client.scans + 1
             local lines = {}
-            for index, text in ipairs(client.items[client.bags[bag][slot].id].lines) do
+            local item = client.bags[bag][slot]
+            for index, text in ipairs(item.lines or client.items[item.id].lines) do
                 lines[index] = { leftText = text }
             end
             return { lines = lines }

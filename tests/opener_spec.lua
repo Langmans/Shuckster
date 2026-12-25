@@ -51,7 +51,23 @@ describe("the bags", function()
         assert.are.same({ "Lockbox" }, client.used)
     end)
 
-    it("have each kind of item read only once", function()
+    it("keep a second lockbox shut when the first of its kind was picked and opened", function()
+        local open = { "Lockbox", "<Right Click to Open>" }
+        client.bags[0][1] = { id = 3, count = 1, lines = open }
+        client:fire("BAG_UPDATE_DELAYED"):advance(5)
+        assert.are.same({ "Lockbox" }, client.used)
+        client:put(3):advance(10)
+        assert.are.same({ "Lockbox" }, client.used)
+        assert.are.same({}, client.printed)
+    end)
+
+    it("keep what needs a key shut until it was used", function()
+        client.items[3].lines = { "Satchel", "Locked", "Requires Tazan's Key", "<Right Click to Open>" }
+        client:put(3):advance(5)
+        assert.are.same({}, client.used)
+    end)
+
+    it("have a kind that nobody can open read only once", function()
         client:put(2):advance(2)
         local scans = client.scans
         client:put(2):put(2):advance(5)

@@ -12,9 +12,10 @@ local GAP = 1 -- seconds at least between two items
 local RECHECK = 2 -- seconds until a look whether what stood in the way is over
 local TRIES = 3 -- times an item may stay as it was before it is given up
 
--- Whether an item can be opened, by its ID, once its tooltip has been read.
+-- The items, by ID, whose tooltip says nothing of opening. Any other is read each time: of two lockboxes one may
+-- have been picked.
 ---@type table<number, boolean>
-local kinds = {}
+local closed = {}
 -- What won't open, though its tooltip says so: a unique item in it that you have, for one.
 ---@type table<number, boolean>
 local stuck = {}
@@ -51,13 +52,13 @@ local function HasRoom()
     return count >= Addon.db.profile.keepFree
 end
 
----Whether the item in a slot can be opened now. A locked one is read again each time: somebody may pick it.
+---Whether the item in a slot can be opened now; not while it needs a key or somebody to pick it.
 ---@param bag number
 ---@param slot number
 ---@param itemID number
 ---@return boolean
 local function CanOpen(bag, slot, itemID)
-    if kinds[itemID] ~= nil then return kinds[itemID] end
+    if closed[itemID] then return false end
     if not C_Item.IsItemDataCachedByID(itemID) then
         C_Item.RequestLoadItemDataByID(itemID)
         return false
@@ -69,7 +70,7 @@ local function CanOpen(bag, slot, itemID)
         if line.leftText == LOCKED then return false end
         if line.leftText == ITEM_OPENABLE then openable = true end
     end
-    kinds[itemID] = openable
+    if not openable then closed[itemID] = true end
     return openable
 end
 

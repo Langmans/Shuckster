@@ -8,7 +8,8 @@
 Opens the clams, boxes and bags of loot in your bags.
 
 - **What it opens:** every item whose tooltip says "Right Click to Open", one a second. There is no list to keep up to
-  date. A locked box waits until somebody picked it.
+  date. A box that is locked, or needs a key, waits until somebody
+  opened the lock.
 - **When it doesn't:** in combat, in stealth, while you cast or are dead, with an item on the cursor, during looting,
   and at a merchant, the bank, the mailbox or a trade, where a click would sell or give the item.
 - **Room:** nothing is opened with fewer free slots than you set, two at first. Quivers and the like don't count.
